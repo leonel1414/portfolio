@@ -1,0 +1,5 @@
+.contact-block:where(a){font-size:1rem!important;color:var(--ink)}
+.contact-block:where(a)::after{content:none}
+.contact-block strong{grid-area:email;align-self:start;color:var(--ink);font:500 1rem/1.35 var(--sans);overflow-wrap:anywhere}
+.contact-block>i:last-child{position:absolute;right:1rem;top:1rem;color:var(--accent);font-size:.9rem}
+@media(max-width:575px){.contact-block strong{font-size:.93rem}}
