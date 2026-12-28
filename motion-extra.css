@@ -1,0 +1,14 @@
+/* Movimiento sutil para dar profundidad sin distraer del contenido. */
+.hero-orb.orb-one{animation:orb-drift 16s ease-in-out infinite alternate}
+.hero-orb.orb-two{animation:orb-drift 19s ease-in-out infinite alternate-reverse}
+.availability-card{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.availability-card:hover{transform:translateY(-6px);border-color:rgba(134,245,194,.35);box-shadow:0 28px 75px rgba(0,0,0,.28)}
+.button-primary,.button-ghost,.nav-cta{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.button-primary:hover{box-shadow:0 10px 28px rgba(134,245,194,.18)}
+.capability,.focus-list article,.education-item{will-change:transform}
+.stack-list>div{transition:padding-left .28s ease,background .28s ease}
+.stack-list>div:hover{padding-left:.65rem;background:linear-gradient(90deg,rgba(134,245,194,.055),transparent 75%)}
+.education-status{transition:transform .25s ease,box-shadow .25s ease}
+.education-item:hover .education-status{transform:translateY(-2px);box-shadow:0 5px 18px rgba(134,245,194,.08)}
+@keyframes orb-drift{from{transform:translate3d(-8px,-5px,0) scale(1)}to{transform:translate3d(14px,12px,0) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.hero-orb.orb-one,.hero-orb.orb-two{animation:none}.availability-card,.button-primary,.button-ghost,.nav-cta,.stack-list>div,.education-status{transition:none}.availability-card:hover{transform:none;box-shadow:none}.stack-list>div:hover{padding-left:0}}
