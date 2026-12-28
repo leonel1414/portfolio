@@ -8,10 +8,13 @@
 .capability,.focus-list article,.education-item{will-change:transform}
 .stack-list>div{transition:padding-left .28s ease,background .28s ease}
 .stack-list>div:hover{padding-left:.65rem;background:linear-gradient(90deg,rgba(134,245,194,.055),transparent 75%)}
-.education-status{transition:transform .25s ease,box-shadow .25s ease}
-.education-item:hover .education-status{transform:translateY(-2px);box-shadow:0 5px 18px rgba(134,245,194,.08)}
+.education-status{position:relative;isolation:isolate;animation:status-glow 3.2s ease-in-out infinite}
+.education-status.status-progress{animation-name:status-glow-blue}
+.education-status.status-completed,.education-status.status-graduated{animation-name:status-glow-green}
+@keyframes status-glow-blue{0%,100%{box-shadow:0 0 0 rgba(141,200,255,0);background:rgba(141,200,255,.09)}50%{box-shadow:0 0 13px rgba(141,200,255,.24);background:rgba(141,200,255,.17)}}
+@keyframes status-glow-green{0%,100%{box-shadow:0 0 0 rgba(134,245,194,0);background:rgba(134,245,194,.09)}50%{box-shadow:0 0 13px rgba(134,245,194,.22);background:rgba(134,245,194,.17)}}
 @keyframes orb-drift{from{transform:translate3d(-8px,-5px,0) scale(1)}to{transform:translate3d(14px,12px,0) scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.hero-orb.orb-one,.hero-orb.orb-two{animation:none}.availability-card,.button-primary,.button-ghost,.nav-cta,.stack-list>div,.education-status{transition:none}.availability-card:hover{transform:none;box-shadow:none}.stack-list>div:hover{padding-left:0}}
+@media(prefers-reduced-motion:reduce){.hero-orb.orb-one,.hero-orb.orb-two{animation:none}.availability-card,.button-primary,.button-ghost,.nav-cta,.stack-list>div,.education-status{transition:none;animation:none}.availability-card:hover{transform:none;box-shadow:none}.stack-list>div:hover{padding-left:0}}
 
 
 /* Capas adicionales de movimiento: entrada, profundidad y respuesta al cursor. */
