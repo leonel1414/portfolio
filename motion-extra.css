@@ -17,7 +17,7 @@
 /* Capas adicionales de movimiento: entrada, profundidad y respuesta al cursor. */
 html{scroll-behavior:smooth}
 .reveal{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
-.reveal.is-visible{animation:reveal-rise .85s both}
+.reveal.visible{animation:reveal-rise .85s both}
 @keyframes reveal-rise{from{opacity:0;transform:translate3d(0,26px,0);filter:blur(4px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
 .capability{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .capability:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 20px 46px rgba(0,0,0,.22)}
@@ -34,7 +34,7 @@ html{scroll-behavior:smooth}
 .button-primary:hover,.button-ghost:hover,.nav-cta:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .reveal.is-visible{animation:none}
+ .reveal.visible{animation:none}
  .capability,.focus-list article,.experience-card,.footer-panel,.navbar .nav-link,.button-primary,.button-ghost,.nav-cta{transition:none}
  .capability:hover,.experience-card:hover,.focus-list article:hover,.button-primary:hover,.button-ghost:hover,.nav-cta:hover{transform:none}
 }
@@ -85,4 +85,36 @@ html{scroll-behavior:smooth}
   .capability:after{display:none}
   .capability i,.experience-details li,.education-item,.footer-bottom a{transition:none}
   .experience-details li:hover,.education-item:hover,.footer-bottom a:hover{transform:none}
+}
+
+
+/* Ajustes visibles: ubicación, entradas escalonadas y microinteracciones. */
+.location-chip{
+ display:inline-flex;align-items:center;gap:.45rem;margin-left:.35rem;
+ padding:.42rem .68rem;border:1px solid rgba(141,200,255,.22);
+ border-radius:999px;background:rgba(141,200,255,.065);
+ color:#b8d8e9;letter-spacing:.045em;font-size:.66rem;
+ transition:transform .28s ease,border-color .28s ease,background .28s ease;
+}
+.location-chip i{color:var(--blue);font-size:.82rem}
+.location-chip:hover{transform:translateY(-2px);border-color:rgba(141,200,255,.55);background:rgba(141,200,255,.12)}
+.reveal{will-change:opacity,transform}
+.reveal.visible{animation:reveal-impact .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes reveal-impact{
+ 0%{opacity:0;transform:translate3d(0,42px,0) scale(.985);filter:blur(5px)}
+ 65%{opacity:1;filter:blur(0)}
+ 100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
+}
+.capability-grid .reveal:nth-child(1){animation-delay:0ms}
+.capability-grid .reveal:nth-child(2){animation-delay:110ms}
+.capability-grid .reveal:nth-child(3){animation-delay:220ms}
+.capability-grid .reveal:nth-child(4){animation-delay:330ms}
+.hero h1.reveal.visible{animation-duration:1.05s}
+.hero .hero-copy.reveal.visible{animation-delay:100ms}
+.hero .hero-actions.reveal.visible{animation-delay:190ms}
+.hero .availability-card.reveal.visible{animation-delay:240ms}
+@media(max-width:575px){.kicker{flex-wrap:wrap;row-gap:.65rem}.location-chip{margin-left:0}}
+@media(prefers-reduced-motion:reduce){
+ .location-chip{transition:none}
+ .reveal.visible{animation:none}
 }
